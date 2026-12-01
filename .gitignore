@@ -1,0 +1,32 @@
+# Артефакты сборки
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+build/
+bld/
+*.binlog
+
+# Результаты тестов и покрытия
+[Tt]est[Rr]esult*/
+coveragereport/
+coverage*.xml
+coverage*.json
+coverage*.info
+*.coverage
+*.trx
+
+# IDE
+.idea/
+.vs/
+*.user
+*.suo
+*.userprefs
+*.DotSettings.user
+
+# Пакеты и прочее
+*.nupkg
+*.log
+.DS_Store
