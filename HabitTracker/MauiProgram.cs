@@ -32,6 +32,8 @@ public static class MauiProgram
         builder.Services.AddTransient<HabitsPage>();
         builder.Services.AddTransient<AddHabitViewModel>();
         builder.Services.AddTransient<AddHabitPage>();
+        builder.Services.AddTransient<StatisticsViewModel>();
+        builder.Services.AddTransient<StatisticsPage>();
 
 #if DEBUG
         builder.Logging.AddDebug();
