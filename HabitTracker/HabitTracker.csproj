@@ -76,4 +76,8 @@
       <ProjectReference Include="..\HabitTracker.Core\HabitTracker.Core.csproj" />
     </ItemGroup>
 
+    <Target Name="RunCoreTests" AfterTargets="Build" Condition="'$(SkipTests)' != 'true'">
+        <Exec Command="dotnet test &quot;$(MSBuildThisFileDirectory)../HabitTracker.Tests/HabitTracker.Tests.csproj&quot; --nologo -v q" />
+    </Target>
+
 </Project>
