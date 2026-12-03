@@ -19,10 +19,11 @@ public static class MauiProgram
                 fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
             });
 
-        // ТЗ 4.4: Singleton для служб и репозитория.
         builder.Services.AddSingleton<IClock, SystemClock>();
         builder.Services.AddSingleton<IHabitRepository, SqliteHabitRepository>();
         builder.Services.AddSingleton<IHabitService, HabitService>();
+        builder.Services.AddSingleton<IDialogService, DialogService>();
+        builder.Services.AddSingleton<INavigationService, ShellNavigationService>();
 
 #if DEBUG
         builder.Logging.AddDebug();
