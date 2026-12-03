@@ -26,6 +26,7 @@ public static class MauiProgram
         builder.Services.AddSingleton<IHabitService, HabitService>();
         builder.Services.AddSingleton<IDialogService, DialogService>();
         builder.Services.AddSingleton<INavigationService, ShellNavigationService>();
+        builder.Services.AddSingleton<PendingStatus>();
 
         builder.Services.AddTransient<HabitsViewModel>();
         builder.Services.AddTransient<HabitsPage>();

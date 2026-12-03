@@ -6,8 +6,62 @@
              x:DataType="vm:AddHabitViewModel"
              Title="Новая привычка"
              BackgroundColor="{AppThemeBinding Light={StaticResource BgLight}, Dark={StaticResource BgDark}}">
-    <VerticalStackLayout Padding="{StaticResource PadL}" Spacing="{StaticResource SpaceM}">
-        <Label Text="Форма добавления появится на шаге 10." Style="{StaticResource MutedLabel}"/>
-        <Button Text="Отмена" Style="{StaticResource PrimaryButton}" Command="{Binding CancelCommand}"/>
-    </VerticalStackLayout>
+    <ScrollView>
+        <VerticalStackLayout Padding="{StaticResource PadL}" Spacing="{StaticResource SpaceM}">
+
+            <Label Text="Название *" Style="{StaticResource PrimaryLabel}"/>
+            <Entry Text="{Binding Name}" MaxLength="50" ReturnType="Next" Unfocused="OnNameUnfocused"
+                   Placeholder="Пить воду" SemanticProperties.Description="Название привычки"/>
+            <Label Text="{Binding NameCountText}" Style="{StaticResource MutedLabel}"/>
+            <Label Text="{Binding NameError}" Style="{StaticResource ErrorLabelStyle}"
+                   IsVisible="{Binding NameError, Converter={StaticResource NotNullToBool}}"/>
+
+            <Label Text="Описание" Style="{StaticResource PrimaryLabel}"/>
+            <Editor Text="{Binding Description}" MaxLength="200" AutoSize="TextChanges"
+                    Placeholder="2 литра в день" SemanticProperties.Description="Описание привычки"/>
+            <Label Text="{Binding DescriptionCountText}" Style="{StaticResource MutedLabel}"/>
+            <Label Text="{Binding DescriptionError}" Style="{StaticResource ErrorLabelStyle}"
+                   IsVisible="{Binding DescriptionError, Converter={StaticResource NotNullToBool}}"/>
+
+            <Label Text="Иконка" Style="{StaticResource PrimaryLabel}"/>
+            <Picker ItemsSource="{Binding Icons}" SelectedItem="{Binding SelectedIcon}" ItemDisplayBinding="{Binding Title}"
+                    SemanticProperties.Description="Выбор иконки"/>
+
+            <Label Text="Цвет" Style="{StaticResource PrimaryLabel}"/>
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{StaticResource SpaceS}">
+                <Picker ItemsSource="{Binding Colors}" SelectedItem="{Binding SelectedColor}" ItemDisplayBinding="{Binding Title}"
+                        SemanticProperties.Description="Выбор цвета"/>
+                <Border Grid.Column="1" WidthRequest="{StaticResource IconSize}" HeightRequest="{StaticResource IconSize}"
+                        StrokeShape="RoundRectangle 22" Stroke="Transparent"
+                        BackgroundColor="{Binding Preview.ColorHex, Converter={StaticResource HexToColor}}"/>
+            </Grid>
+
+            <Label Text="Цель" Style="{StaticResource PrimaryLabel}"/>
+            <Picker ItemsSource="{Binding Goals}" SelectedItem="{Binding SelectedGoal}" ItemDisplayBinding="{Binding Title}"
+                    SemanticProperties.Description="Выбор цели в днях"/>
+
+            <Label Text="Предпросмотр:" Style="{StaticResource MutedLabel}"/>
+            <Border Style="{StaticResource CardBorder}">
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="{StaticResource SpaceM}">
+                    <Border WidthRequest="{StaticResource IconSize}" HeightRequest="{StaticResource IconSize}"
+                            StrokeShape="RoundRectangle 22" Stroke="Transparent"
+                            BackgroundColor="{Binding Preview.ColorHex, Converter={StaticResource HexToColor}}">
+                        <Label Text="{Binding Preview.Glyph}" FontSize="{StaticResource FontGlyph}" HorizontalOptions="Center" VerticalOptions="Center"/>
+                    </Border>
+                    <VerticalStackLayout Grid.Column="1">
+                        <Label Text="{Binding Preview.Name}" Style="{StaticResource TitleLabel}"/>
+                        <Label Text="{Binding Preview.StreakText}" Style="{StaticResource MutedLabel}"/>
+                    </VerticalStackLayout>
+                </Grid>
+            </Border>
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="{StaticResource SpaceM}">
+                <Button Text="Сохранить" Style="{StaticResource PrimaryButton}" Command="{Binding SaveCommand}"
+                        IsEnabled="{Binding IsBusy, Converter={StaticResource InvertBool}}"
+                        SemanticProperties.Description="Сохранить привычку"/>
+                <Button Grid.Column="1" Text="Отмена" Style="{StaticResource PrimaryButton}" Command="{Binding CancelCommand}"
+                        SemanticProperties.Description="Отменить ввод"/>
+            </Grid>
+        </VerticalStackLayout>
+    </ScrollView>
 </ContentPage>
