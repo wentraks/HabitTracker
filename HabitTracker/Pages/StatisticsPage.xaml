@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:HabitTracker.ViewModels"
+             x:Class="HabitTracker.Pages.StatisticsPage"
+             x:DataType="vm:StatisticsViewModel"
+             Title="Статистика"
+             BackgroundColor="{AppThemeBinding Light={StaticResource BgLight}, Dark={StaticResource BgDark}}">
+
+    <Grid RowDefinitions="Auto,*" Padding="{StaticResource PadM}" RowSpacing="{StaticResource SpaceM}">
+
+        <Border Grid.Row="0" Style="{StaticResource BannerBorder}" IsVisible="{Binding HasError}">
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="{StaticResource SpaceS}">
+                <Label Text="{Binding BannerMessage}" Style="{StaticResource ErrorLabelStyle}" VerticalOptions="Center"/>
+                <Button Grid.Column="1" Text="Повторить" Style="{StaticResource PrimaryButton}" Command="{Binding LoadCommand}"/>
+            </Grid>
+        </Border>
+
+        <RefreshView Grid.Row="1" IsRefreshing="{Binding IsLoading}" Command="{Binding RefreshCommand}">
+            <CollectionView ItemsSource="{Binding Rows}" SelectionMode="None">
+                <CollectionView.Header>
+                    <VerticalStackLayout Spacing="{StaticResource SpaceM}" IsVisible="{Binding HasData}">
+                        <Grid ColumnDefinitions="*,*,*" ColumnSpacing="{StaticResource SpaceM}">
+                            <Border Style="{StaticResource CardBorder}">
+                                <VerticalStackLayout HorizontalOptions="Center">
+                                    <Label Text="Привычек" Style="{StaticResource MutedLabel}" HorizontalOptions="Center"/>
+                                    <Label Text="{Binding Statistics.TotalHabits}" Style="{StaticResource TitleLabel}" HorizontalOptions="Center"/>
+                                </VerticalStackLayout>
+                            </Border>
+                            <Border Grid.Column="1" Style="{StaticResource CardBorder}">
+                                <VerticalStackLayout HorizontalOptions="Center">
+                                    <Label Text="Сегодня" Style="{StaticResource MutedLabel}" HorizontalOptions="Center"/>
+                                    <Label Text="{Binding TodayText}" Style="{StaticResource TitleLabel}" HorizontalOptions="Center"/>
+                                </VerticalStackLayout>
+                            </Border>
+                            <Border Grid.Column="2" Style="{StaticResource CardBorder}">
+                                <VerticalStackLayout HorizontalOptions="Center">
+                                    <Label Text="Цель достигн." Style="{StaticResource MutedLabel}" HorizontalOptions="Center"/>
+                                    <Label Text="{Binding Statistics.GoalsReached}" Style="{StaticResource TitleLabel}" HorizontalOptions="Center"/>
+                                </VerticalStackLayout>
+                            </Border>
+                        </Grid>
+                        <Label Text="{Binding AverageText}" Style="{StaticResource PrimaryLabel}"/>
+                        <Label Text="{Binding LongestCurrentText}" Style="{StaticResource PrimaryLabel}"/>
+                        <Label Text="{Binding LongestEverText}" Style="{StaticResource PrimaryLabel}"/>
+                        <Label Text="Все привычки" Style="{StaticResource TitleLabel}"/>
+                    </VerticalStackLayout>
+                </CollectionView.Header>
+                <CollectionView.EmptyView>
+                    <VerticalStackLayout Spacing="{StaticResource SpaceM}" HorizontalOptions="Center" VerticalOptions="Center"
+                                         IsVisible="{Binding ShowEmpty}">
+                        <Label Text="📊" FontSize="{StaticResource FontEmoji}" HorizontalOptions="Center"/>
+                        <Label Text="Нет данных для статистики. Добавьте первую привычку" Style="{StaticResource MutedLabel}" HorizontalOptions="Center"/>
+                        <Button Text="Добавить привычку" Style="{StaticResource PrimaryButton}" Command="{Binding AddCommand}"/>
+                    </VerticalStackLayout>
+                </CollectionView.EmptyView>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="vm:StatRowModel">
+                        <Border Style="{StaticResource CardBorder}" Margin="{StaticResource CardMargin}">
+                            <Grid RowDefinitions="Auto,Auto" ColumnDefinitions="Auto,*,Auto"
+                                  ColumnSpacing="{StaticResource SpaceM}" RowSpacing="{StaticResource SpaceS}">
+                                <Border Grid.RowSpan="2" WidthRequest="{StaticResource IconSize}" HeightRequest="{StaticResource IconSize}"
+                                        StrokeShape="RoundRectangle 22" Stroke="Transparent"
+                                        BackgroundColor="{Binding ColorHex, Converter={StaticResource HexToColor}}">
+                                    <Label Text="{Binding Glyph}" FontSize="{StaticResource FontGlyph}" HorizontalOptions="Center" VerticalOptions="Center"/>
+                                </Border>
+                                <Label Grid.Column="1" Text="{Binding Name}" Style="{StaticResource PrimaryLabel}"/>
+                                <Label Grid.Column="2" Text="🏆" IsVisible="{Binding IsGoalReached}" FontSize="{StaticResource FontGlyph}"/>
+                                <ProgressBar Grid.Row="1" Grid.Column="1" Progress="{Binding Progress}"
+                                             ProgressColor="{Binding ColorHex, Converter={StaticResource HexToColor}}"
+                                             SemanticProperties.Description="Прогресс привычки"/>
+                                <HorizontalStackLayout Grid.Row="1" Grid.Column="2" Spacing="{StaticResource SpaceS}">
+                                    <Label Text="{Binding ProgressText}" Style="{StaticResource MutedLabel}"/>
+                                    <Label Text="{Binding PercentText}" Style="{StaticResource MutedLabel}"/>
+                                </HorizontalStackLayout>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+
+        <ActivityIndicator Grid.Row="1" IsRunning="{Binding IsLoading}" IsVisible="{Binding IsLoading}"
+                           HorizontalOptions="Center" VerticalOptions="Center"/>
+    </Grid>
+</ContentPage>
