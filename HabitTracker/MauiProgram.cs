@@ -26,6 +26,7 @@ public static class MauiProgram
         builder.Services.AddSingleton<IHabitService, HabitService>();
         builder.Services.AddSingleton<IDialogService, DialogService>();
         builder.Services.AddSingleton<INavigationService, ShellNavigationService>();
+        builder.Services.AddSingleton<IThemeService, ThemeService>();
         builder.Services.AddSingleton<PendingStatus>();
 
         builder.Services.AddTransient<HabitsViewModel>();
@@ -34,6 +35,8 @@ public static class MauiProgram
         builder.Services.AddTransient<AddHabitPage>();
         builder.Services.AddTransient<StatisticsViewModel>();
         builder.Services.AddTransient<StatisticsPage>();
+        builder.Services.AddTransient<SettingsViewModel>();
+        builder.Services.AddTransient<SettingsPage>();
 
 #if DEBUG
         builder.Logging.AddDebug();
