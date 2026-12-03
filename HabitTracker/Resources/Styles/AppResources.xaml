@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                    xmlns:converters="clr-namespace:HabitTracker.Converters">
+
+    <converters:HexToColorConverter x:Key="HexToColor"/>
+    <converters:NotNullToBoolConverter x:Key="NotNullToBool"/>
+    <converters:InverseBoolConverter x:Key="InvertBool"/>
+
+    <Color x:Key="BgLight">#F5F6FA</Color>
+    <Color x:Key="BgDark">#101216</Color>
+    <Color x:Key="CardLight">#FFFFFF</Color>
+    <Color x:Key="CardDark">#1C1F26</Color>
+    <Color x:Key="TextLight">#1A1C22</Color>
+    <Color x:Key="TextDark">#F2F3F7</Color>
+    <Color x:Key="MutedLight">#5A6070</Color>
+    <Color x:Key="MutedDark">#A6ADBB</Color>
+    <Color x:Key="ErrorColor">#DC2626</Color>
+    <Color x:Key="SuccessColor">#16A34A</Color>
+    <Color x:Key="WarningColor">#EA580C</Color>
+    <Color x:Key="AccentColor">#2563EB</Color>
+    <Color x:Key="BannerLight">#FDE8E8</Color>
+    <Color x:Key="BannerDark">#3A1D1D</Color>
+
+    <x:Double x:Key="SpaceS">8</x:Double>
+    <x:Double x:Key="SpaceM">12</x:Double>
+    <x:Double x:Key="SpaceL">16</x:Double>
+    <x:Double x:Key="FontSmall">12</x:Double>
+    <x:Double x:Key="FontBody">14</x:Double>
+    <x:Double x:Key="FontTitle">18</x:Double>
+    <x:Double x:Key="FontGlyph">20</x:Double>
+    <x:Double x:Key="FontEmoji">48</x:Double>
+    <x:Double x:Key="IconSize">44</x:Double>
+    <x:Int32 x:Key="RadiusM">8</x:Int32>
+
+    <Thickness x:Key="PadM">12</Thickness>
+    <Thickness x:Key="PadL">16</Thickness>
+    <Thickness x:Key="CardMargin">0,0,0,12</Thickness>
+
+    <Style x:Key="PrimaryLabel" TargetType="Label">
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource TextLight}, Dark={StaticResource TextDark}}"/>
+        <Setter Property="FontSize" Value="{StaticResource FontBody}"/>
+    </Style>
+    <Style x:Key="MutedLabel" TargetType="Label">
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource MutedLight}, Dark={StaticResource MutedDark}}"/>
+        <Setter Property="FontSize" Value="{StaticResource FontSmall}"/>
+    </Style>
+    <Style x:Key="TitleLabel" TargetType="Label">
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource TextLight}, Dark={StaticResource TextDark}}"/>
+        <Setter Property="FontSize" Value="{StaticResource FontTitle}"/>
+        <Setter Property="FontAttributes" Value="Bold"/>
+    </Style>
+    <Style x:Key="ErrorLabelStyle" TargetType="Label">
+        <Setter Property="TextColor" Value="{StaticResource ErrorColor}"/>
+        <Setter Property="FontSize" Value="{StaticResource FontSmall}"/>
+    </Style>
+    <Style x:Key="CardBorder" TargetType="Border">
+        <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource CardLight}, Dark={StaticResource CardDark}}"/>
+        <Setter Property="StrokeShape" Value="RoundRectangle 12"/>
+        <Setter Property="Stroke" Value="Transparent"/>
+        <Setter Property="Padding" Value="{StaticResource PadM}"/>
+    </Style>
+    <Style x:Key="BannerBorder" TargetType="Border">
+        <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource BannerLight}, Dark={StaticResource BannerDark}}"/>
+        <Setter Property="StrokeShape" Value="RoundRectangle 8"/>
+        <Setter Property="Stroke" Value="Transparent"/>
+        <Setter Property="Padding" Value="{StaticResource PadM}"/>
+    </Style>
+    <Style x:Key="PrimaryButton" TargetType="Button">
+        <Setter Property="BackgroundColor" Value="{StaticResource AccentColor}"/>
+        <Setter Property="TextColor" Value="White"/>
+        <Setter Property="CornerRadius" Value="{StaticResource RadiusM}"/>
+        <Setter Property="MinimumHeightRequest" Value="{StaticResource IconSize}"/>
+    </Style>
+</ResourceDictionary>
