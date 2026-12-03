@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:HabitTracker.ViewModels"
+             x:Class="HabitTracker.Pages.AddHabitPage"
+             x:DataType="vm:AddHabitViewModel"
+             Title="Новая привычка"
+             BackgroundColor="{AppThemeBinding Light={StaticResource BgLight}, Dark={StaticResource BgDark}}">
+    <VerticalStackLayout Padding="{StaticResource PadL}" Spacing="{StaticResource SpaceM}">
+        <Label Text="Форма добавления появится на шаге 10." Style="{StaticResource MutedLabel}"/>
+        <Button Text="Отмена" Style="{StaticResource PrimaryButton}" Command="{Binding CancelCommand}"/>
+    </VerticalStackLayout>
+</ContentPage>

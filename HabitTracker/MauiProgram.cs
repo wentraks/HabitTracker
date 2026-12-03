@@ -1,7 +1,9 @@
 ﻿using HabitTracker.Core.Abstractions;
 using HabitTracker.Core.Services;
 using HabitTracker.Data;
+using HabitTracker.Pages;
 using HabitTracker.Services;
+using HabitTracker.ViewModels;
 using Microsoft.Extensions.Logging;
 
 namespace HabitTracker;
@@ -24,6 +26,11 @@ public static class MauiProgram
         builder.Services.AddSingleton<IHabitService, HabitService>();
         builder.Services.AddSingleton<IDialogService, DialogService>();
         builder.Services.AddSingleton<INavigationService, ShellNavigationService>();
+
+        builder.Services.AddTransient<HabitsViewModel>();
+        builder.Services.AddTransient<HabitsPage>();
+        builder.Services.AddTransient<AddHabitViewModel>();
+        builder.Services.AddTransient<AddHabitPage>();
 
 #if DEBUG
         builder.Logging.AddDebug();
