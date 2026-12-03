@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:HabitTracker.ViewModels"
+             x:Class="HabitTracker.Pages.SettingsPage"
+             x:DataType="vm:SettingsViewModel"
+             Title="Настройки"
+             BackgroundColor="{AppThemeBinding Light={StaticResource BgLight}, Dark={StaticResource BgDark}}">
+    <ScrollView>
+        <VerticalStackLayout Padding="{StaticResource PadL}" Spacing="{StaticResource SpaceM}">
+
+            <Label Text="Оформление" Style="{StaticResource TitleLabel}"/>
+            <Border Style="{StaticResource CardBorder}">
+                <VerticalStackLayout Spacing="{StaticResource SpaceS}">
+                    <Label Text="Тема" Style="{StaticResource PrimaryLabel}"/>
+                    <Picker ItemsSource="{Binding Themes}" SelectedItem="{Binding SelectedTheme}"
+                            ItemDisplayBinding="{Binding Title}"
+                            SemanticProperties.Description="Выбор темы оформления"/>
+                    <Label Text="Тема сохраняется на устройстве и применяется при следующем запуске."
+                           Style="{StaticResource MutedLabel}"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <Label Text="О приложении" Style="{StaticResource TitleLabel}"/>
+            <Border Style="{StaticResource CardBorder}">
+                <VerticalStackLayout Spacing="{StaticResource SpaceS}">
+                    <Label Text="HabitTracker — трекер привычек" Style="{StaticResource PrimaryLabel}"/>
+                    <Label Text="{Binding VersionText}" Style="{StaticResource MutedLabel}"/>
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
