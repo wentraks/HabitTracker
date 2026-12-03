@@ -6,5 +6,6 @@
        FlyoutBehavior="Disabled">
     <TabBar>
         <ShellContent Title="Привычки" Route="habits" ContentTemplate="{DataTemplate pages:HabitsPage}"/>
+        <ShellContent Title="Статистика" Route="stats" ContentTemplate="{DataTemplate pages:StatisticsPage}"/>
     </TabBar>
 </Shell>
