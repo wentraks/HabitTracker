@@ -16,6 +16,7 @@ public sealed class HabitsViewModel : BaseViewModel
     private readonly IClock _clock;
     private readonly IDialogService _dialog;
     private readonly INavigationService _navigation;
+    private readonly PendingStatus _pending;
 
     public ObservableCollection<HabitCardModel> Habits { get; } = new();
 
@@ -34,12 +35,10 @@ public sealed class HabitsViewModel : BaseViewModel
     public ICommand MarkCommand { get; }
     public ICommand DeleteCommand { get; }
 
-    public HabitsViewModel(IHabitService service, IClock clock, IDialogService dialog, INavigationService navigation)
+    public HabitsViewModel(IHabitService service, IClock clock, IDialogService dialog,
+        INavigationService navigation, PendingStatus pending)
     {
-        _service = service;
-        _clock = clock;
-        _dialog = dialog;
-        _navigation = navigation;
+        _service = service; _clock = clock; _dialog = dialog; _navigation = navigation; _pending = pending;
 
         LoadCommand = new AsyncRelayCommand(LoadAsync);
         RefreshCommand = new AsyncRelayCommand(LoadAsync);
@@ -59,6 +58,9 @@ public sealed class HabitsViewModel : BaseViewModel
             Habits.Clear();
             foreach (var h in sorted) Habits.Add(new HabitCardModel(h, _clock.Today));
             UpdateSummary();
+
+            var pending = _pending.Take();
+            if (pending is not null) ShowStatus(pending);
         }
         catch (HabitException ex) when (ex.Kind == HabitErrorKind.Storage)
         {
@@ -154,7 +156,6 @@ public sealed class HabitsViewModel : BaseViewModel
         });
     }
 
-    // Пересортировка без пересоздания списка (без мерцания, ТЗ 16).
     private void Resort()
     {
         var ordered = Habits
