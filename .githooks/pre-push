@@ -1,0 +1,8 @@
+#!/bin/sh
+# Pre-push: прогон тестов Core перед отправкой (ТЗ 11.3).
+echo "pre-push: dotnet test..."
+dotnet test HabitTracker.Tests/HabitTracker.Tests.csproj --nologo -v q
+if [ $? -ne 0 ]; then
+  echo "pre-push: тесты упали - push отменён."
+  exit 1
+fi
